@@ -1,0 +1,50 @@
+{
+  "name": "spacedive",
+  "productName": "Spacedive",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "MD AnikLaVida (https://github.com/aniklavida)",
+  "homepage": "https://github.com/aniklavida/spacedive",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aniklavida/spacedive.git"
+  },
+  "description": "Talk, type or draw, and the AI you already use works on your own screen.",
+  "type": "module",
+  "main": "desktop/main.mjs",
+  "bin": {
+    "spacedive-mcp": "./desktop/mcp-server.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "setup": "node tools/setup.mjs",
+    "start": "node tools/start.mjs",
+    "dev": "electron .",
+    "connect": "node tools/connect.mjs",
+    "mcp": "node desktop/mcp-server.mjs",
+    "health": "node tools/health-report.mjs",
+    "practice": "node tools/serve-ui.mjs",
+    "speech": "node tools/fetch-speech.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:ui": "node tools/check-ui.mjs",
+    "test:desktop": "node tools/check-desktop.mjs",
+    "test:setup": "node tools/check-setup.mjs",
+    "test:x11": "node tools/check-x11.mjs",
+    "icons": "node tools/draw-icons.mjs",
+    "package": "node tools/make-archive.mjs",
+    "package:installer": "node tools/make-installers.mjs"
+  },
+  "dependencies": {
+    "koffi": "3.5.0",
+    "sherpa-onnx-node": "2.0.4"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.0",
+    "prettier": "3.10.3"
+  }
+}

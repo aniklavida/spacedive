@@ -1,0 +1,46 @@
+Spacedive
+Copyright 2026 Md Habibur Rahman (aniklavida)
+
+Spacedive is an independent project. It is not affiliated with or endorsed
+by Anthropic, OpenAI or any other company it can connect to.
+Claude and Claude Code are trademarks of Anthropic, PBC. Other names belong
+to their owners.
+
+Spacedive is released under the MIT License (see LICENSE). Packaged builds
+also include third-party components under their own licenses:
+
+- sherpa-onnx (speech recognition), Apache License 2.0, in
+  LICENSE-sherpa-onnx.txt.
+- ONNX Runtime, MIT License, in LICENSE-onnxruntime.txt.
+- Electron and Chromium, in LICENSE and LICENSES.chromium.html of the
+  Electron runtime.
+- Other npm packages keep their own license files next to their code.
+
+The marks of AI services in ui/brand-marks.mjs come from Simple Icons
+(CC0 1.0) and, for OpenAI, from Lobe Icons (MIT License,
+below). The marks are trademarks of their owners. They only show which
+service a person connects to.
+
+Lobe Icons license:
+
+MIT License
+
+Copyright (c) 2023 LobeHub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

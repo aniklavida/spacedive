@@ -1,0 +1,260 @@
+/* Overlay for marks drawn on the sandbox or the desktop. */
+:root {
+  --mk-round: 8px;
+  --mk-close: 20px;
+  --mk-shown: 0.78;
+  --mk-clay: #e0714c;
+  --mk-cool: #8fb8ff;
+  --mk-warn: #f2a33c;
+  --mk-night: #141216;
+  --mk-font: system-ui, sans-serif;
+}
+
+/* everything in this file floats above the page and ignores the mouse, except the close button */
+#inkLayer,
+.annotation,
+.annotation svg,
+.annotation span,
+.annotation .dismiss,
+.own-pointer,
+.pointer-tag,
+.pointer-orbit,
+.pointer-orbit::after,
+.own-pointer[data-phase='review']::before,
+.own-pointer.press::after,
+.pointer-trail {
+  position: absolute;
+}
+#inkLayer,
+.annotation,
+.annotation svg,
+.own-pointer,
+.pointer-trail {
+  pointer-events: none;
+}
+#inkLayer,
+.annotation,
+.annotation svg {
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.annotation svg {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.6));
+}
+.annotation .dismiss,
+.pointer-orbit,
+.pointer-orbit::after,
+.pointer-tag::before,
+.own-pointer[data-phase='review']::before,
+.own-pointer.press::after {
+  border-radius: 50%;
+}
+
+.annotation {
+  animation: appear 0.12s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0.2;
+  }
+}
+
+.annotation span {
+  overflow: hidden hidden;
+  inline-size: max-content;
+  max-inline-size: 80%;
+  padding-block: 5px;
+  padding-inline: 10px;
+  border-radius: var(--mk-round);
+  color: #fff;
+  font: 600 14px/1.45 var(--mk-font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
+}
+
+/* close button, only reachable where the layer can take clicks */
+.annotation .dismiss {
+  inline-size: var(--mk-close);
+  block-size: var(--mk-close);
+  background: rgb(20 18 22 / 0.8);
+  color: #fff;
+  font: 600 13px/1 var(--mk-font);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% -50%;
+  transition:
+    opacity 0.12s,
+    scale 0.12s;
+}
+#sandbox:hover .annotation .dismiss,
+.annotation .dismiss:focus-visible {
+  opacity: var(--mk-shown);
+  pointer-events: auto;
+}
+@media (hover: none) {
+  .annotation .dismiss {
+    opacity: var(--mk-shown);
+    pointer-events: auto;
+  }
+}
+.annotation .dismiss:hover {
+  background: var(--mk-night);
+  color: #fff;
+  opacity: 1;
+  scale: 1.1;
+}
+
+/* ---- the assistant's own cursor ---- */
+.own-pointer {
+  margin-block-start: -3px;
+  margin-inline-start: -4px;
+  inline-size: 26px;
+  block-size: 26px;
+  transition:
+    left 0.16s ease-out,
+    top 0.16s ease-out,
+    opacity 0.25s;
+}
+.own-pointer svg {
+  inline-size: 100%;
+  block-size: 100%;
+  fill: var(--mk-clay);
+  stroke: #fff;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.6));
+}
+.own-pointer.away {
+  visibility: hidden;
+  opacity: 0;
+  transition: none;
+}
+/* Vanishes instantly so later screenshots stay clean. */
+.own-pointer.away .pointer-tag,
+.own-pointer.away .pointer-orbit {
+  display: none;
+}
+
+.pointer-tag {
+  top: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  max-width: 240px;
+  padding: 3px 10px 3px 8px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 999px;
+  background: rgb(20 18 22 / 0.9);
+  color: #fff;
+  font: 600 12px/1.4 var(--mk-font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+}
+.pointer-tag[hidden] {
+  display: none;
+}
+.pointer-tag::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--mk-clay);
+}
+.own-pointer[data-phase='thinking'] .pointer-tag::before {
+  background: var(--mk-cool);
+  animation: dot-blink 1s ease-in-out infinite;
+}
+.own-pointer[data-phase='review'] .pointer-tag::before {
+  background: var(--mk-warn);
+}
+@keyframes dot-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* dashed ring with a dot, rotating while the next step is being planned */
+.pointer-orbit {
+  top: -8px;
+  left: -8px;
+  display: none;
+  width: 22px;
+  height: 22px;
+  border: 1px dashed rgb(143 184 255 / 0.4);
+}
+.pointer-orbit::after {
+  content: '';
+  top: -3px;
+  left: 8px;
+  width: 5px;
+  height: 5px;
+  background: var(--mk-cool);
+  box-shadow: 0 0 6px var(--mk-cool);
+}
+.own-pointer[data-phase='thinking'] .pointer-orbit {
+  display: block;
+  animation: moon-spin 1.1s linear infinite;
+}
+@keyframes moon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* pulsing amber ring: the assistant is waiting for approval */
+.own-pointer[data-phase='review']::before {
+  content: '';
+  top: -12px;
+  left: -12px;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--mk-warn);
+  animation: approval-ring 1.4s ease-in-out infinite;
+}
+@keyframes approval-ring {
+  50% {
+    opacity: 0.35;
+    transform: scale(1.15);
+  }
+}
+
+/* comet-like streak between two cursor positions */
+.pointer-trail {
+  margin-top: -1px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgb(224 113 76 / 0), rgb(224 113 76 / 0.67));
+  transform-origin: 0 50%;
+  animation: streak-fade 0.45s ease-out forwards;
+}
+@keyframes streak-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+.own-pointer.press::after {
+  content: '';
+  top: -10px;
+  left: -10px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--mk-clay);
+  animation: cursor-press 0.4s ease-out forwards;
+}
+@keyframes cursor-press {
+  from {
+    opacity: 1;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}

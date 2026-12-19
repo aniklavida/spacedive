@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="night" cx=".3" cy="1.02" r="1.15">
+      <stop offset="0" stop-color="#5a2a24"/>
+      <stop offset=".45" stop-color="#241820"/>
+      <stop offset="1" stop-color="#0c0b0e"/>
+    </radialGradient>
+    <linearGradient id="planet" x1=".62" y1="0" x2=".34" y2="1">
+      <stop offset="0" stop-color="#ffc3a3"/>
+      <stop offset=".2" stop-color="#e58a67"/>
+      <stop offset=".58" stop-color="#c05a3d"/>
+      <stop offset="1" stop-color="#5a2230"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="166" x2="858" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8d4a38"/>
+      <stop offset=".6" stop-color="#f0b08f"/>
+      <stop offset="1" stop-color="#fff6ea"/>
+    </linearGradient>
+    <clipPath id="disc"><circle cx="512" cy="524" r="214"/></clipPath>
+    <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="186"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#night)"/>
+    <g fill="#fff">
+      <circle cx="222" cy="262" r="6" opacity=".8"/><circle cx="392" cy="196" r="4" opacity=".55"/>
+      <circle cx="300" cy="820" r="5" opacity=".6"/><circle cx="780" cy="700" r="6" opacity=".7"/>
+      <circle cx="640" cy="860" r="4" opacity=".5"/><circle cx="196" cy="410" r="4" opacity=".5"/>
+      <circle cx="618" cy="168" r="4" opacity=".5"/><circle cx="872" cy="828" r="5" opacity=".45"/>
+    </g>
+    <g transform="rotate(-27 512 524)" fill="none" stroke-width="30">
+      <path d="M166 524a346 122 0 0 1 692 0" stroke="url(#ring)" opacity=".75"/>
+      <circle cx="512" cy="524" r="214" fill="url(#planet)"/>
+      <path d="M166 524a346 122 0 0 0 692 0" stroke="#1a1218" stroke-width="66" clip-path="url(#disc)"/>
+      <path d="M166 524a346 122 0 0 0 692 0" stroke="url(#ring)"/>
+      <circle cx="838" cy="474" r="54" fill="#fff6ea"/>
+    </g>
+  </g>
+  <rect x="103" y="103" width="818" height="818" rx="183" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="6"/>
+</svg>

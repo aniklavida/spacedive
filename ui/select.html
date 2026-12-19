@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'"
+    />
+    <title>Spacedive area</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        cursor: crosshair;
+        user-select: none;
+        font: 500 15px system-ui;
+        background: rgba(12, 11, 14, 0.4);
+      }
+      body.drag {
+        background: rgba(0, 0, 0, 0.005);
+      }
+      p {
+        position: fixed;
+        top: 4vh;
+        left: 50%;
+        transform: translateX(-50%);
+        margin: 0;
+        padding: 11px 22px;
+        border-radius: 99px;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        background: rgba(20, 18, 22, 0.95);
+        color: #f6f3ec;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+        pointer-events: none;
+      }
+      #box {
+        position: absolute;
+        pointer-events: none;
+        border-radius: 4px;
+        outline: 2px solid #d97757;
+        box-shadow: 0 0 0 9999px rgba(12, 11, 14, 0.5);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="box" hidden></div>
+    <p></p>
+    <script type="module" src="./select.mjs"></script>
+  </body>
+</html>

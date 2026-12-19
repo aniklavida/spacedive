@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Spacedive</title>
+    <link rel="stylesheet" href="./theme.css" />
+  </head>
+  <body>
+    <main>
+      <canvas class="cabin" aria-hidden="true" id="sky"></canvas>
+      <header class="cabin">
+        <div class="traffic" hidden>
+          <button aria-label="Quit" title="Quit" id="windowClose"></button
+          ><button aria-label="Minimize" title="Minimize" id="windowHide"></button
+          ><button aria-label="Zoom" title="Zoom" id="windowZoom"></button>
+        </div>
+        <div class="brand"><i data-icon="logo"></i>Spacedive</div>
+        <button class="outline" hidden id="backHome">Setup</button>
+        <button class="outline" hidden id="allServices">All AIs</button>
+        <div class="right">
+          <button hidden id="welcomeSettings"><i data-icon="tune"></i>Settings</button>
+          <button id="modelChip">
+            <span class="dot"></span><span id="modelName">Local</span
+            ><span hidden id="connectHint">Connect your AI</span>
+          </button>
+          <button class="outline" id="controlDesktop"><i data-icon="display"></i>Control desktop</button>
+        </div>
+      </header>
+
+      <section hidden aria-labelledby="welcomeTitle" id="welcome">
+        <canvas aria-hidden="true" id="space"></canvas>
+        <div aria-label="AI services" role="group" id="orbits"></div>
+        <div id="hail">
+          <h1 id="welcomeTitle">Connect your AI</h1>
+          <p>Choose the assistant you already use and let it work on your screen.</p>
+        </div>
+        <form autocomplete="off" id="consoleForm">
+          <div hidden id="console">
+            <div class="page" data-page="connect">
+              <h2 id="pickTitle"></h2>
+              <div class="segments" aria-label="How to connect" role="group" id="ways"></div>
+              <ol aria-label="How it works" id="path"></ol>
+              <div class="cardRow" id="accountBox">
+                <strong id="accountName"></strong>
+                <span class="row"
+                  ><span class="chip" role="status" id="accountState"></span
+                  ><button class="outline" hidden id="accountAction" type="button"></button
+                ></span>
+              </div>
+              <div id="appBox"><div id="appList"></div></div>
+              <div class="cardBlock" id="keyBox">
+                <div class="cardBlock" id="serviceKeyRow">
+                  <div class="cardRow">
+                    <label for="serviceKey">API key</label
+                    ><button class="quiet" id="getKey" type="button">Get a key</button>
+                  </div>
+                  <input
+                    spellcheck="false"
+                    autocomplete="off"
+                    maxlength="4096"
+                    type="password"
+                    id="serviceKey"
+                  />
+                </div>
+                <div class="cardBlock" id="addressRow">
+                  <label class="cardLabel" for="serviceAddress">Address</label>
+                  <input
+                    placeholder="https://example.com/v1"
+                    spellcheck="false"
+                    maxlength="2048"
+                    type="url"
+                    id="serviceAddress"
+                  />
+                </div>
+              </div>
+              <div class="cardRow" id="modelRow">
+                <label for="modelPick">Model</label>
+                <select aria-label="Model" id="modelPick"></select
+                ><input aria-label="Model ID" spellcheck="false" maxlength="160" id="modelText" />
+              </div>
+              <label class="check" id="keepRow"
+                ><input checked autocomplete="off" id="keepSecret" type="checkbox" />Remember it, encrypted,
+                on this computer</label
+              >
+              <p class="note" id="wayNote"></p>
+            </div>
+            <div class="page" hidden data-page="allow">
+              <h2>Let it see and act</h2>
+              <div class="cardBlock" id="accessBox">
+                <div id="accessList"></div>
+                <p class="note" id="accessHint"></p>
+              </div>
+              <div class="cardBlock">
+                <span class="cardLabel" id="freedomLabel">How far may it go?</span>
+                <div
+                  class="segments"
+                  style="--count: 3"
+                  id="freedom"
+                  aria-labelledby="freedomLabel"
+                  role="group"
+                >
+                  <button data-freedom="free" type="button">Just do it</button>
+                  <button data-freedom="careful" type="button">Ask if risky</button>
+                  <button data-freedom="strict" type="button">Always ask</button>
+                </div>
+                <p class="note" aria-live="polite" id="freedomNote"></p>
+              </div>
+            </div>
+            <div class="page" hidden data-page="talk">
+              <h2>Speak, then watch.</h2>
+              <div class="segments" aria-label="Where to talk" role="group" id="talkPlaces">
+                <button data-place="there" type="button"></button>
+                <button data-place="here" type="button">Inside Spacedive</button>
+              </div>
+              <div class="cardBlock place" id="talkHere">
+                <div class="cardRow">
+                  <label for="speechPack">Speech</label>
+                  <select id="speechPack">
+                    <option value="quick">English (quick)</option>
+                    <option value="many">99 languages</option>
+                  </select>
+                </div>
+                <div class="cardRow" id="languageRow">
+                  <label for="speechLanguage">I speak</label>
+                  <select id="speechLanguage"></select>
+                </div>
+                <div class="cardRow">
+                  <span class="note" id="speechHelp"></span>
+                  <span class="row"
+                    ><button class="outline" id="getSpeech" type="button"></button>
+                    <span class="chip" role="status" id="speechState"></span
+                  ></span>
+                </div>
+                <ul class="keys">
+                  <li><kbd id="openKey">⌃ Space</kbd><span>The bar</span></li>
+                  <li><kbd id="speakKey">⌥ Space</kbd><span>Speak</span></li>
+                  <li><kbd>Esc</kbd><span>Stop</span></li>
+                </ul>
+              </div>
+              <div class="cardBlock place" id="talkThere">
+                <div class="cardRow">
+                  <strong id="talkTitle"></strong
+                  ><span class="row"
+                    ><button class="solid" id="talkLink" type="button"></button
+                    ><span class="chip good" id="talkState">Connected</span></span
+                  >
+                </div>
+                <p class="note" id="talkText"></p>
+                <p id="talkExample">Use Spacedive to open Chrome and find flights to Rome</p>
+              </div>
+              <label class="check" hidden id="earlyScanRow"
+                ><input autocomplete="off" id="earlyScan" type="checkbox" />Send one main screen image when I
+                open the mic, before I speak, to find controls early</label
+              >
+              <p class="note" id="sharingNote"></p>
+            </div>
+            <p hidden role="alert" id="welcomeError"></p>
+            <div class="cardRow setupNav">
+              <button class="outline" id="setupBack" type="button">Back</button>
+              <button class="solid" id="connectNow">Connect</button>
+              <button class="solid" hidden id="setupNext" type="button">Continue</button>
+              <button class="solid" hidden id="allowAll" type="button"></button>
+              <button class="solid" hidden aria-describedby="sharingNote" id="beginControl" type="button">
+                Share my screen and start
+              </button>
+            </div>
+          </div>
+        </form>
+        <ol aria-label="Setup steps" id="setupSteps">
+          <li data-step="connect"><button type="button">Connect</button></li>
+          <li data-step="allow"><button type="button">Allow</button></li>
+          <li data-step="talk"><button type="button">Talk</button></li>
+        </ol>
+        <button class="outline" hidden id="resumeLinked"></button>
+        <button class="quiet" hidden id="openSandbox">Practice area</button>
+      </section>
+
+      <section class="cabin practice" aria-label="Test drive">
+        <canvas aria-hidden="true" id="flightView"></canvas>
+        <div data-world="ocean" id="sandbox">
+          <div aria-label="Worlds" role="group" id="worlds">
+            <button aria-pressed="true" data-target="ocean"><canvas></canvas><span>Ocean</span></button>
+            <button aria-pressed="false" data-target="lava"><canvas></canvas><span>Lava</span></button>
+            <button aria-pressed="false" data-target="jungle"><canvas></canvas><span>Jungle</span></button>
+          </div>
+          <label id="nameTag"
+            ><span>Ship name</span
+            ><input
+              value="Night Owl"
+              aria-label="Ship name"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="28"
+              data-target="name"
+              id="shipName"
+          /></label>
+          <button aria-pressed="false" id="beacon" data-target="beacon">
+            <i aria-hidden="true"></i><span>Beacon</span>
+          </button>
+          <button class="quiet" id="resetFlight" data-target="reset"><i data-icon="reset"></i>Reset</button>
+          <div data-dismissible id="inkLayer"></div>
+          <div hidden id="ghostCursor"><i data-icon="pointer"></i></div>
+        </div>
+        <aside id="lessons">
+          <h1>Test drive</h1>
+          <p id="sandboxHint">Speak, type, or pick a line below. Nothing beyond this window is touched.</p>
+          <div id="suggestions">
+            <button data-prompt="Fly to Lava"><b></b>Fly to Lava</button>
+            <button data-prompt="Name the ship Comet"><b></b>Name the ship Comet</button>
+            <button data-prompt="Circle the beacon"><b></b>Circle the beacon</button>
+          </div>
+          <div class="row">
+            <button class="outline" hidden aria-describedby="sandboxHint" id="playDemo">
+              <i data-icon="play"></i>Run all three
+            </button>
+            <button class="solid" hidden id="leaveDrive">Go to setup</button>
+            <button hidden title="Clear marks" id="clearInk"><i data-icon="eraser"></i>Clear marks</button>
+          </div>
+        </aside>
+      </section>
+
+      <div id="dock">
+        <aside hidden aria-label="Settings" id="settings">
+          <div class="between">
+            <h2>Settings</h2>
+            <button class="icon" aria-label="Close settings" title="Close settings" id="hideSettings">
+              <i data-icon="close"></i>
+            </button>
+          </div>
+          <div class="setting">
+            <label for="targetScope">Target</label>
+            <select id="targetScope">
+              <option value="lab">Test drive</option>
+              <option value="desktop">Primary display</option>
+            </select>
+          </div>
+          <div class="setting" hidden id="areaRow">
+            <span id="areaLabel">Whole display</span>
+            <div class="row">
+              <button hidden id="wholeScreen">Clear</button
+              ><button class="outline" id="pickArea">Choose area</button>
+            </div>
+          </div>
+          <div class="setting">
+            <label for="planner">Planner</label>
+            <select id="planner">
+              <option value="local">On-device commands</option>
+              <option hidden disabled value="claudeCode">Claude Code</option>
+              <option hidden disabled value="codex">Codex</option>
+              <option hidden disabled value="opencode">OpenCode</option>
+              <option hidden disabled value="anthropic">Claude</option>
+              <option hidden disabled value="deepseek">DeepSeek Vision</option>
+              <option hidden disabled value="valen">Valen-Decision</option>
+              <option value="vision">Vision</option>
+              <option hidden disabled value="chat">Compatible vision service</option>
+            </select>
+          </div>
+          <div class="setting" hidden id="checkRow">
+            <label for="checkMode">Before clicking</label>
+            <select id="checkMode">
+              <option value="single">Single check</option>
+              <option value="dual">Two checks</option>
+            </select>
+          </div>
+          <details hidden id="connectionPanel">
+            <summary>Connection to a model<span id="connectionStatus"></span></summary>
+            <button class="outline" hidden id="unlockKey">Unlock stored connection</button>
+            <form autocomplete="off" id="connectionForm">
+              <label for="provider">Provider</label>
+              <select id="provider">
+                <option value="anthropic">Claude (Anthropic)</option>
+                <option value="claude-code">Claude Code (installed on this computer)</option>
+                <option value="openai">OpenAI</option>
+                <option value="deepseek">DeepSeek Vision</option>
+                <option value="codex">Codex (installed on this computer)</option>
+                <option value="opencode">OpenCode (installed on this computer)</option>
+                <option value="gemini">Gemini</option>
+                <option value="openrouter">OpenRouter</option>
+                <option value="ollama">Ollama (local, no key)</option>
+                <option value="lmstudio">LM Studio (local, no key)</option>
+                <option value="proxy">Compatible service</option>
+              </select>
+              <label hidden for="endpointUrl" id="endpointLabel">Base URL</label>
+              <input
+                maxlength="2048"
+                placeholder="https://example.com/v1"
+                hidden
+                disabled
+                id="endpointUrl"
+                type="url"
+              />
+              <label for="modelId">Model ID</label>
+              <input value="claude-opus-5-5" maxlength="160" required id="modelId" />
+              <label for="backupModel" id="backupLabel">Fallback ID</label>
+              <input placeholder="Optional" maxlength="160" id="backupModel" />
+              <label for="apiKey" id="apiKeyLabel">API key</label>
+              <input
+                placeholder="Paste a new key"
+                maxlength="4096"
+                required
+                autocomplete="off"
+                type="password"
+                id="apiKey"
+              />
+              <label class="wide remember" id="keepKeyRow"
+                ><input type="checkbox" id="keepKey" />Store using system encryption</label
+              >
+              <p class="wide" id="storageNote"></p>
+              <p class="wide" id="probeNote"></p>
+              <div class="wide" id="connectionActions">
+                <button type="button" id="removeConnection">Remove connection</button>
+                <button class="outline" aria-describedby="probeNote" type="button" id="probeButton">
+                  Check connection
+                </button>
+                <button class="outline" id="useConnection">Apply connection</button>
+              </div>
+              <p class="wide" hidden role="status" id="probeResult"></p>
+              <p class="wide" hidden role="alert" id="connectionError"></p>
+            </form>
+          </details>
+          <div class="cardBlock" hidden id="speechBox">
+            <div class="setting">
+              <label id="speechLabel" for="speechPackToo">Speech on this computer</label>
+              <select id="speechPackToo">
+                <option value="quick">English (quick)</option>
+                <option value="many">99 languages</option>
+              </select>
+            </div>
+            <div class="setting" id="languageRowToo">
+              <label for="speechLanguageToo">I speak</label
+              ><select id="speechLanguageToo"></select>
+            </div>
+            <button class="outline" id="fetchSpeech">Get</button>
+          </div>
+          <p hidden role="status" id="speechNote"></p>
+          <details id="moreOptions">
+            <summary>Speech and action options<span id="optionsMode"></span></summary>
+            <div class="setting">
+              <label for="pace" id="paceLabel">Cursor pace</label>
+              <button aria-describedby="earlyPlanNote" hidden type="button" id="quickVoice">
+                Enable Fast + planning
+              </button>
+              <select id="pace">
+                <option value="slow">Careful</option>
+                <option value="normal">Steady</option>
+                <option value="fast">Fast</option>
+              </select>
+            </div>
+            <div hidden id="earlyPlanBox">
+              <label class="setting" for="earlyPlan"
+                >Plan while talking<input
+                  aria-describedby="earlyPlanNote"
+                  autocomplete="off"
+                  id="earlyPlan"
+                  type="checkbox"
+              /></label>
+              <p id="earlyPlanNote"></p>
+              <div hidden id="stepwiseBox">
+                <label class="setting" for="stepwise"
+                  >Run each step as you speak<input
+                    aria-describedby="stepwiseNote"
+                    autocomplete="off"
+                    id="stepwise"
+                    type="checkbox"
+                /></label>
+                <p id="stepwiseNote">
+                  Separate steps with “then”. While you speak, the app can carry out clear requests in the
+                  test drive, mark the screen or scroll. Desktop clicks still need your approval. Completed
+                  steps are not undone automatically.
+                </p>
+                <div hidden id="scanAheadBox">
+                  <label class="setting" for="scanAhead"
+                    >Locate screen controls in advance<input
+                      aria-describedby="scanAheadNote"
+                      autocomplete="off"
+                      id="scanAhead"
+                      type="checkbox"
+                  /></label>
+                  <p id="scanAheadNote">
+                    Turning on the microphone sends one screenshot of the selected area to the same model,
+                    even before you speak. API charges may apply. Control positions are cached locally for
+                    about 30 seconds. Clicks still need your approval.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <label class="setting" hidden for="shortcuts" id="shortcutsBox"
+              >On-device shortcuts<input checked id="shortcuts" type="checkbox"
+            /></label>
+            <label class="setting" hidden for="readText" id="readTextBox"
+              >Read labels with on-device OCR<input id="readText" type="checkbox"
+            /></label>
+            <label class="setting" for="marksOnly"
+              >Annotate only, never click<input id="marksOnly" type="checkbox"
+            /></label>
+            <label class="setting" for="skipReview" hidden id="skipReviewBox"
+              >Only confirm important steps<input id="skipReview" type="checkbox"
+            /></label>
+            <label class="setting" for="confirmGoal" hidden id="confirmGoalBox"
+              >Check task completion with a decision model<input id="confirmGoal" type="checkbox"
+            /></label>
+            <label for="customInstructions" id="instructionsRow"
+              >Your instructions
+              <textarea
+                rows="2"
+                maxlength="1200"
+                id="customInstructions"
+                placeholder="For example: go one step at a time."
+              ></textarea>
+            </label>
+          </details>
+          <div id="claudeLinkBox">
+            <label class="setting" for="claudeLink"
+              >Control from your AI app<input
+                aria-describedby="claudeLinkNote"
+                autocomplete="off"
+                id="claudeLink"
+                type="checkbox"
+            /></label>
+            <p class="note" id="claudeLinkNote">
+              Talk or type in Claude, Codex, OpenCode, Cursor and others, in any language they understand.
+              They use this bar to see your screen and act, and receive images of your screen when they ask.
+              Connect an app in Setup.
+            </p>
+            <label class="setting" for="chatApproves"
+              >My request counts as Approve<input
+                aria-describedby="chatApprovesNote"
+                autocomplete="off"
+                id="chatApproves"
+                type="checkbox"
+            /></label>
+            <p class="note" id="chatApprovesNote">
+              When you ask for a message to be sent, in this bar or in your AI app, it is sent without a
+              second question. A misheard word can then send the wrong text. Steps you did not ask for,
+              terminals, system settings and password apps still ask here.
+            </p>
+            <label class="setting" for="speaks"
+              >Read answers aloud<input
+                aria-describedby="speaksNote"
+                autocomplete="off"
+                id="speaks"
+                type="checkbox"
+            /></label>
+            <div class="setting" id="voiceRow">
+              <label for="voiceName">Voice</label>
+              <select id="voiceName">
+                <option value="siri">Siri, male</option>
+                <option value="siriFemale">Siri, female</option>
+                <option value="daniel">Daniel, British</option>
+              </select>
+            </div>
+            <p class="note" id="speaksNote">
+              Spacedive says in a few words what it does and what it found. Bangla uses the Piya voice. The
+              voices come with macOS, so nothing is uploaded.
+            </p>
+            <label class="setting" for="stayAwake"
+              >Keep the screen awake during runs<input
+                aria-describedby="stayAwakeNote"
+                autocomplete="off"
+                id="stayAwake"
+                type="checkbox"
+            /></label>
+            <p class="note" id="stayAwakeNote">
+              For requests you send from another device. The screen saver does not start, so this computer
+              does not lock by itself and anyone next to it can use it. Locking it yourself still works.
+            </p>
+          </div>
+          <details hidden id="healthBox">
+            <summary>System and permissions check</summary>
+            <div id="healthList"></div>
+            <button class="outline" type="button" id="recheckHealth">Re-check</button>
+          </details>
+          <details id="aboutBox">
+            <summary>About Spacedive<span id="aboutVersion"></span></summary>
+            <div class="maker">
+              <i data-icon="logo"></i>
+              <div>
+                <strong>Created by MD AnikLaVida</strong>
+                <p class="note">Open source, released under the MIT License.</p>
+              </div>
+            </div>
+            <div class="makerLinks">
+              <button class="outline" data-link="github" type="button">GitHub</button>
+              <button class="outline" data-link="youtube" type="button">YouTube</button>
+              <button class="outline" data-link="website" type="button">Website</button>
+              <button class="outline" data-link="instagram" type="button">Instagram</button>
+              <button class="outline" data-link="facebook" type="button">Facebook</button>
+              <button class="outline" data-link="linkedin" type="button">LinkedIn</button>
+              <button class="outline" data-link="project" type="button">Source code</button>
+            </div>
+          </details>
+          <button class="quiet" hidden id="openStudio"><i data-icon="display"></i>Go to setup</button>
+          <button class="quiet" id="forgetHistory"><i data-icon="reset"></i>Clear history</button>
+          <div id="settingsEnd">
+            <div class="disclosure" aria-live="polite" id="sharingSummary"></div>
+            <button class="solid" id="applySettings">Apply</button>
+          </div>
+        </aside>
+        <div hidden aria-live="polite" role="status" id="report">
+          <div class="statusHead">
+            <span id="statusLight"></span><span id="status"></span>
+            <button class="icon" aria-label="Dismiss" title="Dismiss" id="hideReport">
+              <i data-icon="close"></i>
+            </button>
+          </div>
+          <details hidden id="trip">
+            <summary id="tripSummary"></summary>
+            <div id="tripSteps"></div>
+          </details>
+          <div hidden id="review">
+            <p id="reviewReason"></p>
+            <button class="outline" id="rejectStep">Cancel</button
+            ><button class="solid" id="approveStep">Approve</button>
+          </div>
+          <button class="solid" hidden id="continueRun"><i data-icon="play"></i>Continue</button>
+        </div>
+        <div id="capsule">
+          <form id="commandForm">
+            <button class="mark" aria-label="Settings" title="Settings" id="openSettings" type="button">
+              <i data-icon="logo"></i>
+            </button>
+            <input
+              placeholder="Control this computer"
+              aria-label="Type a command"
+              spellcheck="false"
+              autocomplete="off"
+              maxlength="2500"
+              id="command"
+            />
+            <span hidden role="status" id="voiceHint"></span>
+            <span class="chip deskOnly" hidden id="scopeChip"></span>
+            <button
+              class="chip deskOnly"
+              hidden
+              title="Change how clicks are checked"
+              id="checkBadge"
+              type="button"
+            ></button>
+            <button
+              class="icon"
+              aria-pressed="false"
+              aria-label="Start listening"
+              title="Start listening"
+              id="mic"
+              type="button"
+            >
+              <i data-icon="mic"></i><span class="wave" hidden><b></b><b></b><b></b><b></b><b></b></span>
+            </button>
+            <button class="icon" aria-label="Send command" title="Send command" type="submit" id="submit">
+              <i data-icon="play"></i>
+            </button>
+            <button class="icon" hidden aria-label="Pause" title="Pause" type="button" id="pause">
+              <i data-icon="pause"></i>
+            </button>
+            <button class="icon" hidden aria-label="Stop" title="Stop" type="button" id="stop">
+              <i data-icon="stop"></i>
+            </button>
+            <span class="divider deskOnly"></span>
+            <button
+              class="icon deskOnly"
+              aria-label="Clear marks"
+              title="Clear marks"
+              type="button"
+              id="wipeInk"
+            >
+              <i data-icon="eraser"></i>
+            </button>
+            <span title="Drag to move" aria-hidden="true" id="grip"></span>
+            <button
+              class="icon deskOnly"
+              aria-label="Collapse the bar"
+              title="Collapse the bar"
+              type="button"
+              id="foldBar"
+            >
+              <i data-icon="fold"></i>
+            </button>
+            <button
+              class="icon deskOnly"
+              aria-label="Hide the bar"
+              title="Hide the bar (press Esc twice)"
+              type="button"
+              id="exitControl"
+            >
+              <i data-icon="close"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+      <footer class="cabin">
+        <span id="keyHints">Click the scene to take control</span>
+        <div class="row shortcuts">
+          <button hidden id="addSpeech"><i data-icon="mic"></i>Add speech</button>
+          <button hidden id="tryMarks"><i data-icon="circle"></i>Annotate the desktop</button>
+          <button id="footerSettings"><i data-icon="tune"></i>Settings</button>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
